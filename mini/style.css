@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Sans+MS&display=swap');
+
+:root {
+    --primary-blue: #435FA1; 
+    --accent-yellow: #FFD966; 
+    --accent-orange: #FFA07A;
+    --accent-red: #ff7675;
+    --accent-purple: #a29bfe;
+    --accent-green: #2ecc71;
+    --bg-grid: rgba(255, 255, 255, 0.15);
+    --main-font: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: var(--main-font);
+}
+
+body {
+    background-color: var(--primary-blue);
+    background-image: 
+        linear-gradient(var(--bg-grid) 2px, transparent 2px),
+        linear-gradient(90deg, var(--bg-grid) 2px, transparent 2px);
+    background-size: 40px 40px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ==========================================
+   SOUND WIDGET CONTROLS (CENTERED POP-OUT)
+   ========================================== */
+.sound-widget {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 15px auto;
+    position: relative;
+    z-index: 100;
+}
+
+/* Round Speaker Icon Button */
+.sound-icon-btn {
+    background: #ffffff;
+    border: 3px solid #333;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 3px 3px 0 #333;
+    transition: transform 0.1s, background-color 0.2s;
+    user-select: none;
+    padding: 0;
+}
+
+.sound-icon-btn:hover {
+    background: var(--accent-yellow);
+}
+
+.sound-icon-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #333;
+}
+
+/* Pop-Out Volume Box */
+.volume-popout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    padding: 8px 16px;
+    border: 3px solid #333;
+    border-radius: 25px;
+    box-shadow: 3px 3px 0 #333;
+    animation: popIn 0.2s ease-out;
+}
+
+.volume-popout.hidden {
+    display: none !important;
+}
+
+.volume-popout input[type="range"] {
+    accent-color: var(--accent-green);
+    cursor: pointer;
+    width: 100px;
+}
+
+.mini-mute-btn {
+    background: var(--accent-red);
+    color: white;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #333;
+}
+
+.mini-mute-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #333;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==========================================
+   CARD CORE CONTAINER & ANIMATIONS
+   ========================================== */
+.app-card {
+    background: white;
+    padding: 35px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    border: 6px solid #333;
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+    transition: transform 0.2s;
+}
+
+@keyframes cardShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-12px); }
+    40%, 80% { transform: translateX(12px); }
+}
+
+@keyframes cardPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+.anim-shake { animation: cardShake 0.4s ease-in-out; }
+.anim-pop { animation: cardPop 0.3s ease-in-out; }
+
+h1 {
+    color: #333;
+    margin-top: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.menu-champion-spotlight {
+    background: var(--accent-yellow);
+    padding: 12px;
+    border-radius: 20px;
+    border: 4px solid #333;
+    box-shadow: 4px 4px 0 #333;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* PROFILE SELECTION SYSTEM CONFIGS */
+.setup-panel {
+    background: #f6f8fb;
+    border: 3px solid #333;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.setup-label {
+    font-weight: bold;
+    color: #333;
+    font-size: 1.05rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.name-input {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    border: 3px solid #333;
+    border-radius: 12px;
+    outline: none;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.emoji-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.emoji-option {
+    font-size: 1.8rem;
+    padding: 8px;
+    background: white;
+    border: 3px solid #ccc;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.1s;
+    flex: 1;
+    text-align: center;
+}
+
+.emoji-option:hover { transform: scale(1.1); }
+
+.emoji-option.selected {
+    background: var(--accent-orange);
+    border-color: #333;
+    box-shadow: 2px 2px 0 #333;
+}
+
+/* STATUS HEADERS CONTROL ROW */
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.stat-badge {
+    background: var(--accent-yellow);
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-weight: bold;
+    color: #333;
+    border: 3px solid #333;
+    box-shadow: 3px 3px 0 #333;
+    font-size: 0.9rem;
+}
+
+.hearts-badge { background: var(--accent-red); color: white; letter-spacing: 1px; }
+.timer-badge { background: #e67e22; color: white; }
+.streak-badge { background: #e74c3c; color: white; transition: transform 0.2s; }
+
+/* EQUATION DISPLAY MATRIX */
+.equation-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #333;
+    margin: 25px 0;
+    background: #eef5fc;
+    padding: 20px;
+    border-radius: 20px;
+    border: 3px solid #333;
+}
+
+#num1 { color: #f1c40f; } 
+#operator { color: #27ae60; } 
+#num2 { color: #e84393; } 
+
+.equation-container input {
+    width: 110px;
+    height: 70px;
+    font-size: 2.5rem;
+    text-align: center;
+    border: 4px solid #333;
+    border-radius: 15px;
+    outline: none;
+    background: #fff;
+    color: #333;
+    font-weight: bold;
+    box-shadow: 3px 3px 0 #333;
+}
+
+/* NAVIGATION ACTION CONTROLS */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.horizontal-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    width: 100%;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border: 3px solid #333;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #333;
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+    box-shadow: 2px 2px 0 #333;
+}
+
+.play-btn { background-color: var(--accent-green); color: white; text-transform: uppercase; font-size: 1.6rem; width: 100%; }
+.scores-toggle-btn { background-color: var(--accent-purple); color: white; font-size: 1.1rem; padding: 10px 25px; width: 100%; }
+#generate-btn { background-color: #f39c12; color: white; text-transform: uppercase; }
+#check-btn { background-color: var(--accent-green); color: white; }
+.back-menu-btn { background-color: #95a5a6; color: white; margin-top: 15px; }
+
+.feedback {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 40px;
+    line-height: 1.4;
+}
+.correct { color: var(--accent-green); }
+.incorrect { color: #e74c3c; }
+
+/* LEADERBOARD ARCHITECTURE STYLING */
+.leaderboard-list {
+    background: #f9f9f9;
+    border: 3px solid #333;
+    border-radius: 20px;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: left;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 10px;
+    border-bottom: 2px dashed #ccc;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333;
+    align-items: center;
+}
+
+.leaderboard-item:last-child { border-bottom: none; }
+.rank-badge { display: inline-block; width: 35px; }
+.player-avatar { margin-right: 6px; }
+.player-score-tag { color: #e67e22; }
